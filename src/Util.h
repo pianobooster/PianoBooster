@@ -32,11 +32,19 @@
 #include <cassert>
 #include <string>
 #include <limits>
+#include <fstream>
 
 #include <QString>
 #include <QApplication>
 
-using namespace std;
+// Not 'using namespace std;': with C++17 it makes std::byte clash with the Windows 'byte' typedef.
+using std::string;
+using std::ifstream;
+using std::ofstream;
+using std::fstream;
+using std::streampos;
+using std::ios;
+using std::numeric_limits;
 
 #define MAX_MIDI_CHANNELS       16      // There are always at most 16 midi channels
 #define MIDDLE_C                60

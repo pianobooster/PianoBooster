@@ -31,13 +31,23 @@
 
 #include <string>
 #include <fstream>
+#include <limits>
 #include "MidiEvent.h"
 #include "MidiTrack.h"
 #include "Merge.h"
 
 #define DEFAULT_PPQN        96      /* Standard value for pulse per quarter note */
 
-using namespace std;
+// Not 'using namespace std;': with C++17 it makes std::byte clash with the Windows 'byte' typedef.
+using std::string;
+using std::ifstream;
+using std::ofstream;
+using std::fstream;
+using std::streampos;
+using std::streamoff;
+using std::ios_base;
+using std::ios;
+using std::numeric_limits;
 #define MAX_TRACKS  40
 
 // Reads data from a standard MIDI file
