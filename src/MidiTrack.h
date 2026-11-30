@@ -31,10 +31,18 @@
 #include <QString>
 #include <string>
 #include <fstream>
+#include <limits>
 #include "Queue.h"
 #include "MidiEvent.h"
 
-using namespace std;
+// Not 'using namespace std;': with C++17 it makes std::byte clash with the Windows 'byte' typedef.
+using std::string;
+using std::ifstream;
+using std::ofstream;
+using std::fstream;
+using std::streampos;
+using std::ios;
+using std::numeric_limits;
 
 typedef enum
 {
