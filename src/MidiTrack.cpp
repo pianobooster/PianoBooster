@@ -201,12 +201,10 @@ void CMidiTrack::readTimeSignatureEvent()
     }
     timeSigNumerator = readByte();  // The number on the top
     timeSigDenominator = readByte(); // the number on the bottom
-    if (timeSigDenominator >= 5)
-    {
-        errorFail(SMF_CORRUPTED_MIDI_FILE);
-        return;
-    }
-    if (timeSigNumerator > 20)
+    // The denominator is stored as the exponent of a power of two: 0..7 covers 1/1 to 1/128. The old
+    // limit of 4 rejected valid files (for example x/32) as "corrupted". The numerator may be any
+    // non-zero byte (the old limit of 20 rejected valid meters such as 21/16).
+    if (timeSigDenominator > 7 || timeSigNumerator == 0)
     {
         errorFail(SMF_CORRUPTED_MIDI_FILE);
         return;
@@ -233,7 +231,7 @@ void CMidiTrack::readKeySignatureEvent()
         errorFail(SMF_CORRUPTED_MIDI_FILE);
         return;
     }
-    keySig = static_cast<char>(readByte());  // force sign conversion The key sig 0=middle C
+    keySig = static_cast<signed char>(readByte());  // force sign conversion (plain char is unsigned on ARM) The key sig 0=middle C
     majorKey =readByte(); // Major or Minor
     if (keySig > 7 || keySig < -7 )
     {
